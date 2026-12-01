@@ -1,0 +1,5 @@
+split,set,head,eff_donors,top5_share,km_w,km_all,attr_w,attr_all,ov_attr5,ov_km5,w_wap3,donor_skill,seed_jaccard
+0,ungauged,all,7.133,0.837,96.79,282.866,3.623,7.371,0.4,0.2,0.216,0.804,0.262
+0,validation node,all,6.271,0.886,90.542,298.481,4.025,7.512,0.3,0.2,0.227,0.789,0.234
+1,ungauged,all,48.866,0.325,166.553,296.978,4.872,7.157,0.2,0.0,0.077,0.77,0.168
+1,validation node,all,48.436,0.318,194.176,274.794,5.18,7.58,0.2,0.0,0.082,0.768,0.148

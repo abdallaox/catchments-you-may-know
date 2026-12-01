@@ -1,0 +1,29 @@
+link prediction, no graph: its donor is the truly best in 4%, among the best 5 in 11%, median rank 66 of 482
+link prediction, GraphSAGE: its donor is the truly best in 4%, among the best 5 in 13%, median rank 56 of 482
+link prediction, GATv2: its donor is the truly best in 5%, among the best 5 in 9%, median rank 62 of 482
+link prediction, GATv2 + common neighbours: its donor is the truly best in 5%, among the best 5 in 10%, median rank 52 of 482
+validation loss and stopping epoch per fold: [('mlp', 0, 4.95, 75), ('mlp', 1, 4.69, 75), ('mlp', 2, 4.6, 85), ('mlp', 3, 4.5, 160), ('mlp', 4, 4.96, 50), ('sage', 0, 4.79, 105), ('sage', 1, 4.66, 75), ('sage', 2, 4.64, 90), ('sage', 3, 4.6, 75), ('sage', 4, 4.81, 90), ('gat', 0, 4.81, 95), ('gat', 1, 4.5, 70), ('gat', 2, 4.68, 95), ('gat', 3, 4.53, 55), ('gat', 4, 4.82, 90), ('gat+ncn', 0, 4.77, 40), ('gat+ncn', 1, 4.62, 60), ('gat+ncn', 2, 4.8, 60), ('gat+ncn', 3, 4.56, 55), ('gat+ncn', 4, 4.78, 90)]
+
+median test NSE, 132 ungauged catchments:
+LC-HBV                                        0.826
+best possible donor                           0.823
+LSTM (main study)                             0.804
+Flow-averaged WAP3                            0.779
+CYMK-HBV (groups)                             0.772
+WAP3 (attributes)                             0.765
+CYMK-HBV (neural score)                       0.764
+RPL-HBV (main study)                          0.764
+RFL-HBV (main study)                          0.764
+CYMK-HBV                                      0.756
+RPL-HBV                                       0.754
+link prediction, GATv2 + common neighbours    0.751
+SVR                                           0.742
+link prediction, GraphSAGE                    0.739
+nearest by attributes (same lookup)           0.738
+Nearest (attributes)                          0.738
+link prediction, no graph                     0.736
+link prediction, GATv2                        0.736
+WAP3 (distance)                               0.718
+Nearest gauge                                 0.708
+Mean parameters                               0.665
+wrote figures/link_ungauged_cdf.png

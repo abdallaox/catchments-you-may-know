@@ -1,0 +1,10 @@
+seed 0 targets: max relative completeness error 6.71e-03
+seed 0 all catchments: max relative completeness error 6.62e-03
+seed 1 targets: max relative completeness error 7.74e-03
+seed 1 all catchments: max relative completeness error 7.95e-03
+seed 2 targets: max relative completeness error 3.46e-03
+seed 2 all catchments: max relative completeness error 3.44e-03
+seed 3 targets: max relative completeness error 6.65e-03
+seed 3 all catchments: max relative completeness error 6.08e-03
+seed 4 targets: max relative completeness error 6.70e-03
+seed 4 all catchments: max relative completeness error 8.83e-03

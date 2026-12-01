@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Median test NSE and KGE (1998 to 2008) of CYMK-HBV and the benchmarks in 481 gauged and 132 ungauged catchments, and the share of catchments in which CYMK-HBV has the higher NSE. $^{{a}}$The LC-HBV is calibrated on each catchment's own flow, so for the ungauged catchments it is an upper reference, not a regionalisation method.}
+\label{tab:performance}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{gauged catchments} & \multicolumn{3}{c}{ungauged catchments} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+ & & & CYMK-HBV & & & CYMK-HBV \\
+model & NSE & KGE & better & NSE & KGE & better \\
+\midrule
+CYMK-HBV & 0.82 & 0.82 & -- & 0.76 & 0.75 & -- \\
+RPL-HBV & 0.79 & 0.78 & 87\% & 0.75 & 0.74 & 52\% \\
+\addlinespace
+LC-HBV$^{a}$ & 0.82 & 0.83 & 33\% & 0.83 & 0.82 & 11\% \\
+\addlinespace
+WAP3, attributes & -- & -- & -- & 0.77 & 0.76 & 52\% \\
+WAP3, gauge distance & -- & -- & -- & 0.72 & 0.72 & 60\% \\
+nearest neighbour, attributes & -- & -- & -- & 0.74 & 0.71 & 59\% \\
+nearest neighbour, gauge distance & -- & -- & -- & 0.71 & 0.71 & 61\% \\
+SVR & -- & -- & -- & 0.74 & 0.74 & 61\% \\
+mean parameters & -- & -- & -- & 0.67 & 0.67 & 80\% \\
+\bottomrule
+\end{tabular}
+\end{table}

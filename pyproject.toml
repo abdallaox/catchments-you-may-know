@@ -1,0 +1,47 @@
+[project]
+name = "catchments-you-may-know"
+version = "1.0.0"
+description = "Catchments you may know (CYMK): a differentiable, explainable graph-based framework for parameter regionalisation in conceptual hydrological models"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "geopandas>=1.2.0",
+    "matplotlib>=3.11.2",
+    "netcdf4>=1.7.5",
+    "numpy>=2.5.4",
+    "pandas>=3.0.6",
+    "pyarrow>=26.0.1",
+    "pyogrio>=0.13.0",
+    "pyyaml>=6.0.3",
+    "scikit-learn>=1.5",
+    "scipy>=1.18.1",
+    "tensorboard>=2.21.0",
+    "torch>=2.14.1",
+    "xarray>=2026.9.0",
+]
+
+[project.optional-dependencies]
+links = ["torch-geometric>=2.6"]    # only for scripts/supplement/link_pyg.py (link prediction with graph networks)
+
+[dependency-groups]
+dev = ["pytest>=9.2.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gbhydro", "src/graphhbv"]
+
+# On Linux take torch from the CUDA 12.6 index (kernels for older GPUs such as the V100); elsewhere the PyPI build.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu126", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

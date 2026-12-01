@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Variants of CYMK-HBV: median difference in test NSE, variant minus CYMK-HBV, per catchment, for the main and the second split. A negative difference means the variant is worse. The third and fourth rows change only how the trained model of seed 0 mixes its donors. The last row is trained to borrow from exactly one donor and is compared with seed 0.}
+\label{tab:s-ablations}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{ungauged catchments} & \multicolumn{2}{c}{gauged catchments} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+variant & main split & second split & main split & second split \\
+\midrule
+fully neural (GATv2) score & $-0.001$ & $-0.011$ & $+0.000$ & $+0.001$ \\
+four process groups, each with its own donors & $+0.002$ & $+0.007$ & $-0.000$ & $+0.003$ \\
+largest donor only (seed 0, after training) & $-0.005$ & -- & -- & -- \\
+five largest donors only (seed 0, after training) & $-0.000$ & -- & -- & -- \\
+one donor only, in training (seed 0) & $-0.017$ & -- & $-0.002$ & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}

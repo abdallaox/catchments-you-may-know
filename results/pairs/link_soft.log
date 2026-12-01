@@ -1,0 +1,38 @@
+cross-validation fold 0 done
+cross-validation fold 1 done
+cross-validation fold 2 done
+cross-validation fold 3 done
+cross-validation fold 4 done
+
+1. CROSS-VALIDATION, gauged catchments never seen in training (training-period NSE, one donor)
+                              nse_with_chosen  nse_with_best  nse_lost  within_002_of_best  within_005_of_best  median_rank
+target model                                                                                                               
+none   nearest by attributes            0.701            0.8     0.070           26.569000           41.423000         24.5
+top1   no graph                         0.682            0.8     0.097           20.084000           34.728001         34.5
+       GATv2                            0.683            0.8     0.096           16.945999           33.473000         47.0
+top5   no graph                         0.696            0.8     0.076           24.268000           42.469002         23.0
+       GATv2                            0.707            0.8     0.078           22.594000           39.749001         26.0
+soft   no graph                         0.712            0.8     0.073           19.247000           39.540001         24.0
+       GATv2                            0.715            0.8     0.074           17.573000           36.611000         29.0
+ungauged, target top1 done
+ungauged, target top5 done
+ungauged, target soft done
+
+2. UNGAUGED CATCHMENTS, test period, 132 catchments, one donor each
+                       median NSE  within 0.02 of the best donor (%)  within 0.05 (%)
+LC-HBV                      0.826                                NaN              NaN
+best possible donor         0.823                              100.0            100.0
+Flow-averaged WAP3          0.779                                NaN              NaN
+top5, GATv2                 0.765                               23.0             43.0
+WAP3 (attributes)           0.765                                NaN              NaN
+soft, no graph              0.764                               21.0             45.0
+CYMK-HBV                    0.756                                NaN              NaN
+RPL-HBV                     0.754                                NaN              NaN
+top1, GATv2                 0.754                               19.0             39.0
+top5, no graph              0.749                               22.0             41.0
+soft, GATv2                 0.746                               16.0             41.0
+nearest by attributes       0.738                               19.0             35.0
+top1, no graph              0.719                               17.0             36.0
+Nearest gauge               0.708                                NaN              NaN
+Mean parameters             0.665                                NaN              NaN
+wrote figures/link_soft_cdf.png

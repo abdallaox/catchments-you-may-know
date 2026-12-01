@@ -1,0 +1,24 @@
+split,kind,model,NSE gauged,NSE validation node,NSE ungauged,KGE gauged,KGE validation node,KGE ungauged,seed range gauged,seed range validation node,seed range ungauged
+0,seed_median,LC-HBV,0.823,0.819,0.826,0.831,0.816,0.824,0.822-0.824,0.817-0.82,0.824-0.829
+0,seed_median,Flow-averaged WAP3,,0.77,0.779,,0.742,0.745,,,
+0,seed_median,CYMK-HBV (groups),0.821,0.752,0.772,0.824,0.739,0.755,0.819-0.82,0.74-0.758,0.756-0.774
+0,seed_median,WAP3 (attributes),,0.752,0.765,,0.733,0.755,,,
+0,seed_median,CYMK-HBV (neural score),0.821,0.741,0.764,0.826,0.755,0.744,0.819-0.821,0.719-0.75,0.738-0.769
+0,seed_median,CYMK-HBV,0.82,0.74,0.756,0.824,0.729,0.754,0.815-0.82,0.721-0.744,0.734-0.767
+0,seed_median,RPL-HBV,0.788,0.733,0.754,0.778,0.74,0.739,0.773-0.803,0.719-0.738,0.74-0.757
+0,seed_median,SVR,,0.696,0.742,,0.738,0.741,,,
+0,seed_median,Nearest (attributes),,0.744,0.738,,0.732,0.707,,,
+0,seed_median,WAP3 (distance),,0.714,0.718,,0.709,0.716,,,
+0,seed_median,Nearest gauge,,0.718,0.708,,0.709,0.713,,,
+0,seed_median,Mean parameters,,0.616,0.665,,0.656,0.669,,,
+1,seed_median,LC-HBV,0.822,0.837,0.821,0.828,0.823,0.832,0.822-0.823,0.835-0.837,0.82-0.824
+1,seed_median,WAP3 (attributes),,0.772,0.752,,0.757,0.741,,,
+1,seed_median,RPL-HBV,0.789,0.752,0.748,0.78,0.725,0.734,0.775-0.794,0.744-0.767,0.725-0.752
+1,seed_median,CYMK-HBV (groups),0.82,0.767,0.742,0.825,0.733,0.729,0.815-0.821,0.758-0.77,0.735-0.76
+1,seed_median,Nearest (attributes),,0.78,0.728,,0.764,0.744,,,
+1,seed_median,CYMK-HBV (neural score),0.817,0.74,0.721,0.819,0.737,0.698,0.76-0.82,0.725-0.764,0.678-0.74
+1,seed_median,CYMK-HBV,0.816,0.763,0.718,0.818,0.72,0.721,0.808-0.818,0.755-0.768,0.713-0.746
+1,seed_median,WAP3 (distance),,0.755,0.717,,0.733,0.731,,,
+1,seed_median,SVR,,0.753,0.714,,0.739,0.745,,,
+1,seed_median,Nearest gauge,,0.748,0.708,,0.737,0.707,,,
+1,seed_median,Mean parameters,,0.689,0.647,,0.684,0.64,,,

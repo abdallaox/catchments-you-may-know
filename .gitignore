@@ -1,0 +1,26 @@
+# environment
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# downloaded data and cluster logs
+data/
+slurm/
+
+# large or temporary run outputs (the weights best.pt are kept)
+results/**/*.parquet
+results/**/last.pt
+results/**/tb/
+results/**/dds_state.pt
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.log
+!results/pairs/*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz

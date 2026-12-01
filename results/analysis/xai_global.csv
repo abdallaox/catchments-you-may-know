@@ -1,0 +1,67 @@
+over,attribute,mean,min,max,family,share
+all catchments,dwood_perc,2.3967996,1.0043104,3.8552265,land cover,0.052608076
+all catchments,grass_perc,2.354446,1.0253298,4.8055134,land cover,0.051678445
+all catchments,frac_high_perc,2.055858,0.7737105,3.297661,hydrogeology,0.045124646
+all catchments,elev_mean,1.9805351,1.1948471,3.8040657,topography,0.043471362
+all catchments,pet_mean,1.8994658,0.667998,3.9408464,climate,0.041691948
+all catchments,no_gw_perc,1.8841912,0.80994445,4.0071096,hydrogeology,0.04135668
+all catchments,root_depth,1.8462801,1.2672923,3.0491626,soil,0.040524557
+all catchments,conductivity_hypres,1.7109772,0.6733122,3.5811036,soil,0.037554756
+all catchments,p_seasonality,1.6915655,0.9139965,2.6233833,climate,0.037128683
+all catchments,clay_perc,1.657114,0.82659584,2.657362,soil,0.036372494
+all catchments,soil_depth_pelletier,1.6491264,0.56598115,2.8228576,soil,0.036197174
+all catchments,area,1.5960764,0.6704,2.7872505,topography,0.03503276
+all catchments,aridity,1.4250536,0.6931729,2.4355495,climate,0.03127893
+all catchments,p_mean,1.3945539,0.61740774,2.637607,climate,0.030609485
+all catchments,tawc,1.3082589,1.006764,1.9596281,soil,0.028715368
+all catchments,frac_snow,1.3023279,0.98647976,2.0933075,climate,0.028585188
+all catchments,inter_mod_perc,1.2941086,0.9413954,2.1062763,hydrogeology,0.028404782
+all catchments,sand_perc,1.2708098,0.98374987,1.6899532,soil,0.027893387
+all catchments,high_prec_dur,1.2200465,0.54178977,2.2797492,climate,0.02677917
+all catchments,frac_mod_perc,1.213151,0.5799369,2.1363297,hydrogeology,0.026627816
+all catchments,crop_perc,1.2006859,0.5082275,2.158601,land cover,0.026354216
+all catchments,silt_perc,1.1149857,0.5071308,1.6121916,soil,0.024473157
+all catchments,high_prec_freq,1.0985258,0.47274446,1.9512537,climate,0.024111873
+all catchments,num_reservoir,1.0816942,0.4544081,1.6509329,reservoirs,0.023742434
+all catchments,dpsbar,1.0366637,0.42860425,1.9791985,topography,0.022754043
+all catchments,urban_perc,1.0171257,0.44599867,2.0963361,land cover,0.0223252
+all catchments,low_prec_freq,0.99104345,0.562731,2.2762144,climate,0.021752711
+all catchments,porosity_hypres,0.87859404,0.5555875,1.4222475,soil,0.019284526
+all catchments,inter_high_perc,0.8652328,0.4034662,1.4083749,hydrogeology,0.018991256
+all catchments,ewood_perc,0.8399471,0.5206415,1.6799818,land cover,0.018436253
+all catchments,low_prec_dur,0.83384115,0.35931683,2.2014627,climate,0.01830223
+all catchments,reservoir_cap,0.7603426,0.26957276,1.4888523,reservoirs,0.01668899
+all catchments,organic_perc,0.6901091,0.36136377,1.046628,soil,0.015147412
+targets,dwood_perc,2.6367965,1.1177802,4.445991,land cover,0.058061946
+targets,grass_perc,2.3303478,1.0117543,4.9060774,land cover,0.05131398
+targets,elev_mean,2.0453336,1.1950235,4.0328646,topography,0.045038003
+targets,frac_high_perc,2.040462,0.7507255,3.340332,hydrogeology,0.04493073
+targets,no_gw_perc,1.9661239,0.77816707,4.0368013,hydrogeology,0.043293815
+targets,pet_mean,1.9657192,0.6763578,4.0575414,climate,0.043284904
+targets,root_depth,1.848736,1.177129,3.1165197,soil,0.040708948
+targets,conductivity_hypres,1.7414045,0.67518085,3.5845833,soil,0.03834552
+targets,soil_depth_pelletier,1.7175633,0.5595655,3.01796,soil,0.03782054
+targets,clay_perc,1.7025588,0.82387424,2.7966528,soil,0.03749014
+targets,p_seasonality,1.6746432,0.8942772,2.675755,climate,0.03687544
+targets,area,1.4161615,0.6040549,2.4964814,topography,0.031183708
+targets,inter_mod_perc,1.3961362,0.9604616,2.3495479,hydrogeology,0.030742753
+targets,frac_snow,1.3721067,1.0399364,2.0148358,climate,0.030213626
+targets,p_mean,1.3525168,0.52905965,2.4654446,climate,0.029782258
+targets,sand_perc,1.3200932,1.015329,1.8481166,soil,0.029068295
+targets,aridity,1.3141936,0.6599349,2.2804453,climate,0.028938387
+targets,tawc,1.2235997,0.85643584,1.8579606,soil,0.02694352
+targets,high_prec_dur,1.176588,0.52077234,2.227209,climate,0.025908329
+targets,frac_mod_perc,1.1480143,0.5537952,2.021634,hydrogeology,0.025279138
+targets,crop_perc,1.1409137,0.5084588,2.1837182,land cover,0.025122784
+targets,silt_perc,1.1091535,0.53086936,1.7135761,soil,0.024423428
+targets,high_prec_freq,1.0334623,0.44124383,1.8924702,climate,0.022756716
+targets,num_reservoir,1.0075539,0.46854603,1.4684038,reservoirs,0.022186218
+targets,dpsbar,0.99779785,0.45295957,1.8017232,topography,0.02197139
+targets,low_prec_freq,0.9588089,0.52846986,2.3075757,climate,0.021112857
+targets,urban_perc,0.9312395,0.39717445,1.9849826,land cover,0.020505782
+targets,porosity_hypres,0.9010186,0.5666049,1.4285326,soil,0.019840322
+targets,inter_high_perc,0.89592904,0.40916523,1.4711975,hydrogeology,0.01972825
+targets,ewood_perc,0.8071884,0.48931763,1.6552532,land cover,0.017774193
+targets,low_prec_dur,0.80109215,0.35807943,2.1600132,climate,0.017639954
+targets,reservoir_cap,0.7873262,0.2860476,1.5155582,reservoirs,0.01733683
+targets,organic_perc,0.65292084,0.32708296,1.0080341,soil,0.014377239

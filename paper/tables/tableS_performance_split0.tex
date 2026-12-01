@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Table~2 of the main text with the difference to each benchmark, for the main split. The difference is the median, over the catchments, of the NSE of CYMK-HBV minus that of the benchmark in the same catchment. The last column is the share of ungauged catchments in which CYMK-HBV is better. $^{a}$Upper reference for the ungauged catchments.}
+\label{tab:s-performance-split0}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+ & \multicolumn{3}{c}{gauged catchments} & \multicolumn{4}{c}{ungauged catchments} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-8}
+model & NSE & KGE & CYMK-HBV minus model & NSE & KGE & CYMK-HBV minus model & CYMK-HBV better \\
+\midrule
+CYMK-HBV & 0.82 & 0.82 & -- & 0.76 & 0.75 & -- & -- \\
+RPL-HBV & 0.79 & 0.78 & $+0.024$ & 0.75 & 0.74 & $+0.001$ & 52\% \\
+\addlinespace
+LC-HBV$^{a}$ & 0.82 & 0.83 & $-0.002$ & 0.83 & 0.82 & $-0.055$ & 11\% \\
+\addlinespace
+WAP3, attributes & -- & -- & -- & 0.77 & 0.76 & $+0.002$ & 52\% \\
+WAP3, gauge distance & -- & -- & -- & 0.72 & 0.72 & $+0.020$ & 60\% \\
+nearest neighbour, attributes & -- & -- & -- & 0.74 & 0.71 & $+0.009$ & 59\% \\
+nearest neighbour, gauge distance & -- & -- & -- & 0.71 & 0.71 & $+0.029$ & 61\% \\
+SVR & -- & -- & -- & 0.74 & 0.74 & $+0.015$ & 61\% \\
+mean parameters & -- & -- & -- & 0.67 & 0.67 & $+0.071$ & 80\% \\
+\bottomrule
+\end{tabular}}
+\end{table}

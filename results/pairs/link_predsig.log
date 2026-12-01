@@ -1,0 +1,32 @@
+1. How well the signatures are predicted from the attributes (R2, 1 = perfect):
+                    gauged, out of fold  ungauged
+q_mean                             0.91      0.91
+runoff_ratio                       0.64      0.76
+stream_elas                        0.19      0.15
+slope_fdc                          0.44      0.40
+baseflow_index                     0.67      0.67
+baseflow_index_ceh                 0.72      0.72
+hfd_mean                           0.75      0.71
+Q5                                 0.38      0.52
+Q95                                0.87      0.91
+high_q_freq                        0.14      0.35
+high_q_dur                        -0.13     -0.08
+low_q_freq                         0.36      0.45
+low_q_dur                         -0.01      0.21
+zero_q_freq                       -0.10      0.04
+done: attributes
+done: attributes + predicted signatures
+done: attributes + true signatures (cheat)
+
+2. UNGAUGED CATCHMENTS, test period, 132 catchments, one donor each. From the paper's results: CYMK-HBV 0.756, WAP3 0.765, WAP3 with flows averaged 0.779, LC-HBV 0.826
+                                                median NSE  median NSE lost  within 0.05 of the best (%)
+best possible donor                                  0.823            0.000                        100.0
+nearest by attributes                                0.738            0.093                         35.0
+nearest by predicted signatures                      0.716            0.095                         32.0
+nearest by true signatures (cheat)                   0.750            0.065                         42.0
+attributes, no graph                                 0.764            0.067                         45.0
+attributes, GATv2                                    0.746            0.067                         41.0
+attributes + predicted signatures, no graph          0.757            0.075                         41.0
+attributes + predicted signatures, GATv2             0.747            0.075                         38.0
+attributes + true signatures (cheat), no graph       0.788            0.037                         63.0
+attributes + true signatures (cheat), GATv2          0.776            0.043                         58.0

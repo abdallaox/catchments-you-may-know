@@ -1,0 +1,9 @@
+{
+ "best_epoch": 4,
+ "held-out_NSE": 0.697,
+ "held-out_KGE": 0.661,
+ "trained_NSE": 0.73,
+ "trained_KGE": 0.72,
+ "validation node_NSE": 0.7,
+ "validation node_KGE": 0.677
+}

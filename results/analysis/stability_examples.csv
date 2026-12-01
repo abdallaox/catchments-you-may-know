@@ -1,0 +1,76 @@
+basin,name,seed,rank,donor,donor_name,weight,km
+12005,Muick at Invermuick,0,1,12009,Water of Dye at Charr,0.87,28.0
+12005,Muick at Invermuick,0,2,12007,Dee at Mar Lodge,0.119,27.0
+12005,Muick at Invermuick,0,3,15039,Tilt at Marble Lodge,0.01,53.0
+12005,Muick at Invermuick,0,4,12006,Gairn at Invergairn,0.001,3.0
+12005,Muick at Invermuick,0,5,25003,Trout Beck at Moor House,0.0,264.0
+12005,Muick at Invermuick,1,1,23011,Kielder Burn at Kielder,0.572,202.0
+12005,Muick at Invermuick,1,2,12009,Water of Dye at Charr,0.145,28.0
+12005,Muick at Invermuick,1,3,23006,South Tyne at Featherstone,0.096,236.0
+12005,Muick at Invermuick,1,4,7006,Lossie at Torwinny,0.053,59.0
+12005,Muick at Invermuick,1,5,76011,Coal Burn at Coalburn,0.043,219.0
+12005,Muick at Invermuick,2,1,15039,Tilt at Marble Lodge,0.287,53.0
+12005,Muick at Invermuick,2,2,8011,Livet at Minmore,0.234,38.0
+12005,Muick at Invermuick,2,3,7002,Findhorn at Forres,0.105,72.0
+12005,Muick at Invermuick,2,4,12007,Dee at Mar Lodge,0.072,27.0
+12005,Muick at Invermuick,2,5,9005,Allt Deveron at Cabrach,0.067,34.0
+12005,Muick at Invermuick,3,1,12007,Dee at Mar Lodge,0.513,27.0
+12005,Muick at Invermuick,3,2,15039,Tilt at Marble Lodge,0.245,53.0
+12005,Muick at Invermuick,3,3,7002,Findhorn at Forres,0.073,72.0
+12005,Muick at Invermuick,3,4,12008,Feugh at Heugh Head,0.055,32.0
+12005,Muick at Invermuick,3,5,8009,Dulnain at Balnaan Bridge,0.042,49.0
+12005,Muick at Invermuick,4,1,15039,Tilt at Marble Lodge,0.852,53.0
+12005,Muick at Invermuick,4,2,12007,Dee at Mar Lodge,0.125,27.0
+12005,Muick at Invermuick,4,3,16003,Ruchill Water at Cultybraggan,0.017,96.0
+12005,Muick at Invermuick,4,4,12006,Gairn at Invergairn,0.004,3.0
+12005,Muick at Invermuick,4,5,13004,Prosen Water at Prosen Bridge,0.001,36.0
+42016,Itchen at Easton,0,1,42024,Test at Chilbolton Total,0.461,14.0
+42016,Itchen at Easton,0,2,43018,Allen at Walford Mill,0.189,59.0
+42016,Itchen at Easton,0,3,39015,Whitewater at Lodge Farm,0.154,30.0
+42016,Itchen at Easton,0,4,39019,Lambourn at Shaw,0.129,36.0
+42016,Itchen at Easton,0,5,39114,Pang at Frilsham,0.029,41.0
+42016,Itchen at Easton,1,1,39015,Whitewater at Lodge Farm,0.24,30.0
+42016,Itchen at Easton,1,2,42008,Cheriton Stream at Sewards Bridge,0.198,6.0
+42016,Itchen at Easton,1,3,41023,Lavant at Graylingwell,0.132,44.0
+42016,Itchen at Easton,1,4,39078,Wey (North) at Farnham,0.074,35.0
+42016,Itchen at Easton,1,5,42024,Test at Chilbolton Total,0.069,14.0
+42016,Itchen at Easton,2,1,42008,Cheriton Stream at Sewards Bridge,0.262,6.0
+42016,Itchen at Easton,2,2,39015,Whitewater at Lodge Farm,0.215,30.0
+42016,Itchen at Easton,2,3,43018,Allen at Walford Mill,0.196,59.0
+42016,Itchen at Easton,2,4,42024,Test at Chilbolton Total,0.178,14.0
+42016,Itchen at Easton,2,5,39114,Pang at Frilsham,0.036,41.0
+42016,Itchen at Easton,3,1,42027,Dever at Bransbury,0.474,13.0
+42016,Itchen at Easton,3,2,39114,Pang at Frilsham,0.24,41.0
+42016,Itchen at Easton,3,3,39015,Whitewater at Lodge Farm,0.153,30.0
+42016,Itchen at Easton,3,4,39037,Kennet at Marlborough,0.104,49.0
+42016,Itchen at Easton,3,5,42008,Cheriton Stream at Sewards Bridge,0.018,6.0
+42016,Itchen at Easton,4,1,39015,Whitewater at Lodge Farm,0.518,30.0
+42016,Itchen at Easton,4,2,42027,Dever at Bransbury,0.456,13.0
+42016,Itchen at Easton,4,3,42008,Cheriton Stream at Sewards Bridge,0.025,6.0
+42016,Itchen at Easton,4,4,43018,Allen at Walford Mill,0.0,59.0
+42016,Itchen at Easton,4,5,41023,Lavant at Graylingwell,0.0,44.0
+31023,West Glen at Easton Wood,0,1,36010,Bumpstead Brook at Broad Green,0.648,111.0
+31023,West Glen at Easton Wood,0,2,37011,Chelmer at Churchend,0.276,122.0
+31023,West Glen at Easton Wood,0,3,38029,Quin at Griggs Bridge,0.062,110.0
+31023,West Glen at Easton Wood,0,4,32003,Harpers Brook at Old Mill Bridge,0.011,46.0
+31023,West Glen at Easton Wood,0,5,36009,Brett at Cockfield,0.003,120.0
+31023,West Glen at Easton Wood,1,1,32003,Harpers Brook at Old Mill Bridge,0.707,46.0
+31023,West Glen at Easton Wood,1,2,40006,Bourne at Hadlow,0.103,188.0
+31023,West Glen at Easton Wood,1,3,28056,Rothley Brook at Rothley,0.064,41.0
+31023,West Glen at Easton Wood,1,4,17004,Ore at Balfour Mains,0.048,408.0
+31023,West Glen at Easton Wood,1,5,41022,Lod at Halfway Bridge,0.047,204.0
+31023,West Glen at Easton Wood,2,1,39023,Wye at Hedsor,0.622,139.0
+31023,West Glen at Easton Wood,2,2,39088,Chess at Rickmansworth,0.097,131.0
+31023,West Glen at Easton Wood,2,3,6007,Ness at Ness-side,0.094,567.0
+31023,West Glen at Easton Wood,2,4,32003,Harpers Brook at Old Mill Bridge,0.04,46.0
+31023,West Glen at Easton Wood,2,5,54036,Isbourne at Hinton on the Green,0.015,127.0
+31023,West Glen at Easton Wood,3,1,37031,Crouch at Wickford,0.38,154.0
+31023,West Glen at Easton Wood,3,2,23016,Ouse Burn at Crag Hall,0.146,252.0
+31023,West Glen at Easton Wood,3,3,32003,Harpers Brook at Old Mill Bridge,0.105,46.0
+31023,West Glen at Easton Wood,3,4,37001,Roding at Redbridge,0.073,145.0
+31023,West Glen at Easton Wood,3,5,30014,Pointon Lode at Pointon,0.043,17.0
+31023,West Glen at Easton Wood,4,1,32003,Harpers Brook at Old Mill Bridge,0.62,46.0
+31023,West Glen at Easton Wood,4,2,25006,Greta at Rutherford Bridge,0.258,208.0
+31023,West Glen at Easton Wood,4,3,54036,Isbourne at Hinton on the Green,0.071,127.0
+31023,West Glen at Easton Wood,4,4,39022,Loddon at Sheepbridge,0.016,162.0
+31023,West Glen at Easton Wood,4,5,39088,Chess at Rickmansworth,0.008,131.0

@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{As Table~\ref{tab:s-performance-split0}, for the second split with a different random set of 133 ungauged catchments.}
+\label{tab:s-performance-split1}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+ & \multicolumn{3}{c}{gauged catchments} & \multicolumn{4}{c}{ungauged catchments} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-8}
+model & NSE & KGE & CYMK-HBV minus model & NSE & KGE & CYMK-HBV minus model & CYMK-HBV better \\
+\midrule
+CYMK-HBV & 0.82 & 0.82 & -- & 0.72 & 0.72 & -- & -- \\
+RPL-HBV & 0.79 & 0.78 & $+0.022$ & 0.75 & 0.73 & $-0.010$ & 37\% \\
+\addlinespace
+LC-HBV$^{a}$ & 0.82 & 0.83 & $-0.005$ & 0.82 & 0.83 & $-0.074$ & 5\% \\
+\addlinespace
+WAP3, attributes & -- & -- & -- & 0.75 & 0.74 & $-0.010$ & 41\% \\
+WAP3, gauge distance & -- & -- & -- & 0.72 & 0.73 & $+0.008$ & 55\% \\
+nearest neighbour, attributes & -- & -- & -- & 0.73 & 0.74 & $-0.001$ & 50\% \\
+nearest neighbour, gauge distance & -- & -- & -- & 0.71 & 0.71 & $+0.022$ & 58\% \\
+SVR & -- & -- & -- & 0.71 & 0.74 & $+0.002$ & 50\% \\
+mean parameters & -- & -- & -- & 0.65 & 0.64 & $+0.086$ & 83\% \\
+\bottomrule
+\end{tabular}}
+\end{table}

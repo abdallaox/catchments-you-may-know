@@ -1,0 +1,181 @@
+% Schematic of CYMK-HBV in three stages, left to right (29 Nov 2026, user's layout):
+%   1 the catchments: gauged ones hold their own HBV parameters, every catchment has attributes
+%   2 the graph: an ungauged catchment is linked to the donors with learned weights and borrows their parameters
+%   3 zoom into one node: HBV simulates the flow, the loss on the observed flow is backpropagated to stages 1 and 2
+% Compile: pdflatex schematic_cymk.tex (the PDF is read by main.tex from figures_tikz/).
+\documentclass[border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % scalable fonts, so the panel titles can be set at 7 pt
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, backgrounds}
+\definecolor{model}{HTML}{EB6834}
+\definecolor{ink}{HTML}{222222}
+\definecolor{storefill}{HTML}{FBE3D8}
+\definecolor{grey}{HTML}{777777}
+\definecolor{light}{HTML}{C8C8C8}
+\definecolor{wa}{HTML}{B8461C}
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily\small, color=ink,
+  gauged/.style={circle, draw=model, fill=storefill, line width=0.8pt, minimum size=7mm, inner sep=0pt,
+                 font=\sffamily\small},
+  ungauged/.style={circle, draw=ink, dashed, fill=white, line width=0.8pt, minimum size=7mm, inner sep=0pt,
+                   font=\sffamily\small},
+  theta/.style={draw=model, line width=0.6pt, rounded corners=1pt, fill=white, inner sep=1.3pt,
+                font=\sffamily\scriptsize, text=model},
+  attr/.style={draw=grey, line width=0.4pt, rounded corners=1pt, fill=white, inner sep=1.2pt,
+               font=\sffamily\scriptsize, text=grey},
+  panel/.style={draw=light, line width=0.6pt, rounded corners=3pt},
+  head/.style={font={\sffamily\bfseries\fontsize{7.0pt}{8.5pt}\selectfont}, anchor=north west, align=left},
+  note/.style={font=\sffamily\scriptsize, color=grey, align=center},
+  flux/.style={-{Stealth[length=2mm]}, line width=0.8pt, color=ink, rounded corners=1mm},
+  param/.style={-{Stealth[length=2mm]}, dashed, color=model, line width=0.8pt, rounded corners=1mm},
+  grad/.style={-{Stealth[length=2.8mm]}, dashed, color=grey, line width=0.9pt, rounded corners=2mm},
+  store/.style={draw=model, fill=storefill, line width=0.6pt, minimum width=20mm, minimum height=5mm,
+                rounded corners=1.2pt, font=\sffamily\scriptsize},
+  inp/.style={draw=ink, line width=0.5pt, rounded corners=1pt, minimum width=8mm, minimum height=4.5mm,
+              font=\sffamily\scriptsize, inner sep=1pt},
+  % a tiny HBV (four stacked stores): every node runs the same HBV
+  minihbv/.pic={
+    \foreach \k in {0,1,2,3}
+      \draw[draw=model, fill=storefill, line width=0.35pt, rounded corners=0.3pt]
+        (0, {-\k*1.05mm}) rectangle (2.8mm, {-\k*1.05mm-0.8mm});
+  },
+]
+% ------------------------------------------------------------------ panels
+\draw[panel] (0, 0) rectangle (56mm, -78mm);
+\draw[panel] (61mm, 0) rectangle (117mm, -78mm);
+\draw[panel] (122mm, 0) rectangle (182mm, -78mm);
+\node[head] at (1.5mm, -1.5mm) {1\enspace Catchments as nodes in a connected graph};
+\node[head] at (62.5mm, -1.5mm) {2\enspace Learned edge weights (attention)};
+\node[head] at (123.5mm, -1.5mm) {3\enspace Differentiable HBV in all catchments};
+
+% node positions inside a panel (same layout in stages 1 and 2)
+\def\pA{(13mm, -17mm)} \def\pB{(42mm, -15mm)} \def\pC{(10mm, -45mm)}
+\def\pD{(44mm, -46mm)} \def\pE{(27mm, -56mm)} \def\pI{(28mm, -32mm)}
+
+% ------------------------------------------------------------------ stage 1: catchments, attributes, parameters
+\node[gauged] (A1) at \pA {A};
+\node[gauged] (B1) at \pB {B};
+\node[gauged] (C1) at \pC {C};
+\node[gauged] (D1) at \pD {D};
+\node[gauged] (E1) at \pE {E};
+\node[ungauged] (I1) at \pI {$i$};
+\begin{scope}[on background layer]                  % a fully connected graph, all edges alike before training
+  \foreach \a/\b in {A1/B1, A1/C1, A1/D1, A1/E1, B1/C1, B1/D1, B1/E1, C1/D1, C1/E1, D1/E1,
+                     I1/A1, I1/B1, I1/C1, I1/D1, I1/E1}
+    \draw[light, line width=0.35pt] (\a) -- (\b);
+\end{scope}
+\foreach \n/\l in {A1/A, B1/B, C1/C, D1/D, E1/E} {
+  \node[theta, above right=-0.5mm and -1.5mm of \n] {$\boldsymbol{\theta}_{\l}$};
+  \node[attr, below left=-0.5mm and -1.5mm of \n] (x\l) {$\mathbf{x}_{\l}$};
+}
+\node[attr, below left=-0.5mm and -1.5mm of I1] {$\mathbf{x}_i$};
+\node[font=\sffamily\scriptsize, text=grey, fill=white, inner sep=0.8pt, above right=-0.5mm and -1.5mm of I1]
+  {$\boldsymbol{\theta}_i$ = ?};
+% legend: the symbols of stage 1
+\node[note, anchor=south west, align=left] at (3mm, -77mm)
+  {$\boldsymbol{\theta}$: uncalibrated HBV parameters\\$\mathbf{x}$: 33 static attributes\\$i$: hidden in this epoch, treated as ungauged};
+
+% ------------------------------------------------------------------ stage 2: the graph with learned weights
+\begin{scope}[shift={(61mm, 0)}]
+  \node[gauged] (A2) at \pA {A};
+  \node[gauged] (B2) at \pB {B};
+  \node[gauged] (C2) at \pC {C};
+  \node[gauged] (D2) at \pD {D};
+  \node[gauged] (E2) at \pE {E};
+  \node[ungauged] (I2) at \pI {$i$};
+  \begin{scope}[on background layer]
+    \foreach \a/\b in {A2/B2, A2/C2, A2/D2, A2/E2, B2/C2, B2/D2, B2/E2, C2/D2, C2/E2, D2/E2}
+      \draw[light, line width=0.35pt] (\a) -- (\b);
+    \draw[wa, line width=2.4pt] (A2) -- (I2);
+    \draw[model, line width=1.4pt] (D2) -- (I2);
+    \draw[model!55, line width=0.8pt] (B2) -- (I2);
+    \draw[model!30, line width=0.5pt] (C2) -- (I2);
+    \draw[model!30, line width=0.5pt] (E2) -- (I2);
+  \end{scope}
+  % every node runs HBV (a tiny four-store HBV at its lower right)
+  % the donors keep their own parameters, and i now has borrowed ones
+  \foreach \n/\l in {A2/A, B2/B, C2/C, D2/D, E2/E}
+    \node[theta, above right=-0.5mm and -1.5mm of \n] {$\boldsymbol{\theta}_{\l}$};
+  \node[theta, fill=storefill, font=\sffamily\tiny, inner sep=0.8pt, anchor=south west] (ti2)
+    at ($(I2.12)+(0.2mm,0.1mm)$) {$\boldsymbol{\theta}_i$};
+  % each node now has an embedding e (from f), in the place of the attribute tags x of stage 1
+  \foreach \n/\l in {A2/A, B2/B, C2/C, D2/D, E2/E}
+    \node[attr, below left=-0.5mm and -1.5mm of \n] (e\l) {$\mathbf{e}_{\l}$};
+  \node[attr, below left=-0.5mm and -1.5mm of I2] {$\mathbf{e}_i$};
+  \node[font=\sffamily\scriptsize, text=wa, fill=white, inner sep=0.6pt] at ($(A2)!0.5!(I2)+(-2.4mm,1.8mm)$) {$w_{iA}$};
+  \node[font=\sffamily\scriptsize, text=model, fill=white, inner sep=0.6pt] at ($(D2)!0.5!(I2)+(2.6mm,1.6mm)$) {$w_{iD}$};
+  \node[font=\sffamily\scriptsize, text=model!80, fill=white, inner sep=0.6pt] at ($(B2)!0.5!(I2)+(2.4mm,1.2mm)$) {$w_{iB}$};
+  \node[font=\sffamily\scriptsize, text=model!70, fill=white, inner sep=0.6pt] at ($(C2)!0.62!(I2)+(1.6mm,-2.0mm)$) {$w_{iC}$};
+  \node[font=\sffamily\scriptsize, text=model!70, fill=white, inner sep=0.6pt] at ($(E2)!0.5!(I2)+(2.2mm,0mm)$) {$w_{iE}$};
+  % the profile network f, drawn small just above the formulas: x -> trained network -> embedding e
+  \begin{scope}[shift={(5mm, -62.6mm)}]
+    \foreach \k in {0,1,2} \node[circle, draw=grey, fill=white, line width=0.3pt, minimum size=0.75mm, inner sep=0pt]
+      (fi\k) at (0, {(1-\k)*0.85mm}) {};
+    \foreach \k in {0,1,2,3} \node[circle, draw=grey, fill=white, line width=0.3pt, minimum size=0.75mm, inner sep=0pt]
+      (fh\k) at (1.8mm, {(1.5-\k)*0.85mm}) {};
+    \foreach \k in {0,1} \node[circle, draw=grey, fill=white, line width=0.3pt, minimum size=0.75mm, inner sep=0pt]
+      (fo\k) at (3.6mm, {(0.5-\k)*0.85mm}) {};
+    \begin{scope}[on background layer]
+      \foreach \a in {0,1,2} \foreach \b in {0,1,2,3} \draw[grey, line width=0.2pt] (fi\a) -- (fh\b);
+      \foreach \a in {0,1,2,3} \foreach \b in {0,1} \draw[grey, line width=0.2pt] (fh\a) -- (fo\b);
+    \end{scope}
+    \node[font=\sffamily\scriptsize, text=grey, anchor=south, inner sep=0.5pt] at (1.8mm, 1.6mm) {$f$};
+  \end{scope}
+  \node[font=\sffamily\scriptsize, align=left, anchor=north west] at (2mm, -64.6mm)
+    {$\mathbf{e} = f(\mathbf{x})$, \ $s_{ij} = c\,\mathbf{e}_i^{\top}\mathbf{e}_j/\sqrt{d}$\\[1pt]
+     $w_{ij} = \mathrm{softmax}_j(s_{ij})$\\[1pt]
+     {\color{model}$\boldsymbol{\theta}_i = \sum_j w_{ij}\,\boldsymbol{\theta}_j$}};
+\end{scope}
+
+% attributes of node E (stage 1) -> profile network f -> embedding of node E (stage 2)
+\draw[-{Stealth[length=1.8mm]}, light!80!grey, line width=0.5pt, rounded corners=1mm]
+  (xE.south) |- (fi1.west);
+\draw[-{Stealth[length=1.8mm]}, light!80!grey, line width=0.5pt, rounded corners=1mm]
+  (fo0.east) to[out=0, in=180] (eE.west);
+
+% ------------------------------------------------------------------ zoom from stage 2 node i to stage 3
+\draw[ink, dashed, line width=0.7pt, rounded corners=4pt, fill=white] (128mm, -10mm) rectangle (180mm, -62mm);
+\draw[-{Stealth[length=1.8mm]}, light!80!grey, line width=0.5pt] (I2.east) -- (I2.east -| 128mm, 0);
+\node[font=\sffamily\scriptsize, anchor=north west] at (129mm, -10.6mm) {catchment $i$};
+\node[note, anchor=south west, align=left] at (129mm, -61.4mm) {HBV runs in all catchments\\of the batch at once};
+
+% ------------------------------------------------------------------ stage 3: HBV inside node i
+\node[inp] (P) at (147mm, -18mm) {$P$};
+\node[inp] (T) at (156mm, -18mm) {$T$};
+\node[inp] (E) at (165mm, -18mm) {PET};
+\node[store] (s1) at (156mm, -27mm) {snow};
+\node[store] (s2) at (156mm, -35mm) {soil};
+\node[store] (s3) at (156mm, -43mm) {upper zone};
+\node[store] (s4) at (156mm, -51mm) {lower zone};
+\draw[flux] (P.south) -- (P.south |- s1.north);
+\draw[flux] (T.south) -- (T.south |- s1.north);
+\draw[flux] (E.south) -- (E.south |- s1.north);
+\foreach \a/\b in {s1/s2, s2/s3, s3/s4} \draw[flux, line width=0.6pt] (\a.south) -- (\b.north);
+\node[theta] (ti) at (135mm, -39mm) {$\boldsymbol{\theta}_i$};
+\node[note, anchor=north] at (135mm, -42mm) {borrowed\\in stage 2};
+\coordinate (tj) at (141mm, -39mm);
+\draw[model, dashed, line width=0.8pt] (ti.east) -- (tj);
+\draw[param] (tj) |- (s1.west);
+\draw[param] (tj) |- (s2.west);
+\draw[param] (tj) |- (s3.west);
+\draw[param] (tj) |- (s4.west);
+\node[font=\sffamily\scriptsize] (qhat) at (174mm, -51mm) {$\hat{q}_i$};
+\draw[flux] (s3.east) -| (qhat.north);
+\draw[flux] (s4.east) -- (qhat.west);
+\node[font=\sffamily\scriptsize, text=grey, anchor=south] at (174mm, -46.5mm) {};
+
+% loss
+\node[draw=ink, dashed, line width=0.6pt, rounded corners=1.5pt, font=\sffamily\scriptsize, align=center,
+      fill=white, inner sep=1.5pt] (loss) at (166mm, -71mm) {loss over all\\nodes in the batch};
+\draw[flux, dashed] (qhat.south) -- (qhat.south |- loss.north);
+
+% ------------------------------------------------------------------ backpropagation to stages 2 and 1
+\draw[grad] (loss.south) -- (loss.south |- 0, -84mm) -- (28mm, -84mm) -- (28mm, -78.3mm);
+\draw[grad] (89mm, -84mm) -- (89mm, -78.3mm);
+\node[note, fill=white, inner sep=1.2pt, text=ink] at (100mm, -84mm)
+  {backpropagation through HBV: updates the edge weights $w_{ij}$ (through $f$ and $c$) and every $\boldsymbol{\theta}_j$};
+\end{tikzpicture}
+\end{document}
