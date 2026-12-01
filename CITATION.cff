@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code or these results, please cite the paper and this archived release."
 title: "Catchments you may know: a differentiable, explainable graph-based framework for parameter regionalisation in conceptual hydrological models: code and results"
 version: 1.0.0
+doi: 10.5281/zenodo.24729374
 license: MIT
 authors:
   - family-names: Mohammed

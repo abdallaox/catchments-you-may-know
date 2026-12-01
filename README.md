@@ -1,5 +1,7 @@
 # Catchments you may know: a differentiable, explainable graph-based framework for parameter regionalisation in conceptual hydrological models
 
+[![DOI](https://zenodo.org/badge/github/1479809177.svg)](https://doi.org/10.5281/zenodo.24729374)
+
 Code, results and figures for the paper *Catchments you may know: a differentiable, explainable graph-based
 framework for parameter regionalisation in conceptual hydrological models* (in preparation).
 
@@ -193,4 +195,4 @@ uv run python scripts/supplement/link_predsig.py      # flow signatures predicte
 ## Licence and citation
 
 Code: MIT (see `LICENSE`). Results, figures and tables: CC BY 4.0 (see `results/LICENSE`). CAMELS-GB and ERA5-Land
-keep their own licences. If you use this work, please cite the paper and the archived release (see `CITATION.cff`).
+keep their own licences. If you use this work, please cite the paper and the archived release, https://doi.org/10.5281/zenodo.24729374 (see `CITATION.cff`).
